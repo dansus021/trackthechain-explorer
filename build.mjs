@@ -1,4 +1,4 @@
-import { mkdir, readFile, writeFile } from 'node:fs/promises';
+import { mkdir, readFile, readdir, writeFile } from 'node:fs/promises';
 
 const types = {
   'index.html': 'text/html; charset=utf-8',
@@ -12,6 +12,10 @@ const types = {
 };
 
 const base = new URL('.', import.meta.url);
+const icons = await readdir(new URL('public/chain-icons/', base));
+for (const filename of icons) {
+  if (/^[a-z-]+\.svg$/.test(filename)) types[`public/chain-icons/${filename}`] = 'image/svg+xml';
+}
 const assets = Object.fromEntries(await Promise.all(Object.entries(types).map(async ([name, type]) => {
   const binary = type === 'image/png';
   const file = await readFile(new URL(name, base), binary ? 'base64' : 'utf8');
@@ -19,6 +23,7 @@ const assets = Object.fromEntries(await Promise.all(Object.entries(types).map(as
   return [name, { type, body, binary }];
 })));
 const worker = await readFile(new URL('worker.mjs', base), 'utf8');
-const source = `const ASSETS = ${JSON.stringify(assets)};\n${assets['public/chains.js'].body}\n${worker}`;
+const alchemy = await readFile(new URL('alchemy.mjs', base), 'utf8');
+const source = `const ASSETS = ${JSON.stringify(assets)};\n${assets['public/chains.js'].body}\n${alchemy}\n${worker}`;
 await mkdir(new URL('dist/server/', base), { recursive: true });
 await writeFile(new URL('dist/server/index.js', base), source);
