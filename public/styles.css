@@ -65,7 +65,18 @@ p, h1, h2, h3, dd { margin: 0; }
 .language-control select { width: 56px; padding: 0 23px 0 10px; }
 .select-chevron, .network-glyph { pointer-events: none; position: absolute; }
 .select-chevron { right: 9px; height: 14px; width: 14px; color: var(--muted); }
-.network-glyph { left: 13px; width: 12px; height: 12px; background: var(--network-accent, #6576c7); border-radius: 50%; }
+.network-glyph { left: 12px; width: 16px; height: 16px; border-radius: 50%; background: var(--network-accent, #6576c7); }
+.network-glyph img { display: block; width: 100%; height: 100%; object-fit: contain; background: var(--surface); border-radius: 50%; }
+@supports (appearance: base-select) {
+  #chain, #chain::picker(select) { appearance: base-select; }
+  #chain::picker-icon { display: none; }
+  #chain::picker(select) { width: max(220px, anchor-size(width)); max-height: min(55vh, 450px); overflow: auto; background: var(--surface); color: var(--ink); border: 1px solid var(--line); border-radius: 10px; margin-top: 5px; }
+  #chain optgroup { padding-block: 6px; }
+  #chain option { display: flex; gap: 9px; min-height: 33px; align-items: center; padding-inline: 11px; }
+  #chain option:hover { background: var(--tint); }
+  #chain option::checkmark { order: 1; margin-left: auto; }
+  .chain-option-icon { object-fit: contain; border-radius: 50%; flex: none; }
+}
 .icon-button { width: 40px; padding: 0; flex: none; }
 
 .hero { --focus: #f7bc91; position: relative; isolation: isolate; display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr); align-items: center; min-height: 345px; margin-top: 32px; overflow: hidden; border-radius: 17px; background: var(--hero); color: #fff; }
@@ -147,6 +158,9 @@ td.number, .record-link { font-family: var(--mono); font-variant-numeric: tabula
 .footer-links img, .footer-links svg { width: 16px; height: 16px; flex: none; }
 .footer-links svg { color: var(--ink); }
 .footer a:hover { color: var(--link); text-decoration: underline; }
+.explorer-about { max-width: 68ch; margin-top: 34px; }
+.explorer-about h2 { margin-bottom: 8px; font-size: 1.15rem; letter-spacing: -.025em; }
+.explorer-about p { margin-bottom: 9px; line-height: 1.55; color: var(--muted); }
 
 dialog { padding: 0; width: min(calc(100% - 30px), 570px); max-height: min(calc(100% - 30px), 720px); border: 1px solid var(--line); border-radius: 15px; box-shadow: 0 18px 60px #130b2950; color: var(--ink); background: var(--surface); }
 dialog::backdrop { background: #1b132d9b; }
@@ -193,7 +207,8 @@ dialog::backdrop { background: #1b132d9b; }
   .network-control select { width: clamp(50px, calc(100vw - 260px), 132px); padding: 0 15px 0 7px; text-overflow: ellipsis; }
   .language-control select { width: 46px; }
   .masthead-controls .icon-button { width: 36px; }
-  .network-glyph { display: none; }
+  .network-glyph { left: 5px; width: 13px; height: 13px; }
+  #chain { padding-left: 21px; }
   .select-chevron { right: 4px; width: 12px; }
   .hero-main { padding: 29px 16px 23px; }
   .hero-plot { width: 43%; opacity: .26; }

@@ -4,7 +4,8 @@ import { chains, lookupQuery } from './chains.js';
 import { translate } from './locales.js';
 const $ = (id) => document.getElementById(id);
 const root = document.documentElement;
-const staticPreview = root.dataset.api !== 'worker';
+const staticPreview = root.dataset.api === 'static';
+const chainIcon = (id) => new URL(`./chain-icons/${id}.svg`, import.meta.url).href;
 const dialog = $('detail');
 const storage = {
   get(key) { try { return localStorage.getItem(key); } catch { return null; } },
@@ -118,7 +119,10 @@ function timeCell(row, timestamp) {
 function render(data) {
   const focusedRecord = document.activeElement?.closest('tbody button')?.dataset.record;
   stat('metric-height', data?.height);
-  stat('metric-tx-count', data?.dailyTransactions);
+  const recent = data ? data.provider === 'Alchemy' : Boolean(chains[chain].alchemy);
+  $('metric-tx-label').textContent = t(recent ? 'recentBlock' : 'daily');
+  $('metric-tps-group').title = t(recent ? 'averageRecent' : 'averageDay');
+  stat('metric-tx-count', recent ? data?.recentTransactions : data?.dailyTransactions);
   stat('metric-tps', data?.tps, 'TPS');
   stat('metric-interval', data?.spacing, t('seconds'));
   const connecting = currentStatus[0] === 'connecting';
@@ -161,7 +165,7 @@ async function refresh() {
     if (request !== controller) return;
     feed = data;
     render(feed);
-    status('connected', 'live');
+    status(data.provider === 'Alchemy' ? 'connectedAlchemy' : 'connected', 'live');
     note('');
   } catch (error) {
     if (request !== controller) return;
@@ -194,6 +198,9 @@ function changeChain() {
   chain = $('chain').value;
   root.dataset.chain = chain;
   root.style.setProperty('--network-accent', chains[chain].accent);
+  const selectedIcon = $('selected-chain-icon');
+  selectedIcon.hidden = false;
+  selectedIcon.src = chainIcon(chain);
   storage.set('ttc-chain', chain);
   updateChainLabels();
   feed = null;
@@ -260,7 +267,7 @@ async function openRecord(type, id, returnFocus) {
     if (lookup !== controller || controller.signal.aborted) return;
     $('detail-body').replaceChildren(node('p', t(error.message, { chain: name })));
   }
-  if (type !== 'invalid') {
+  if (type !== 'invalid' && (!chains[chain].alchemy || chains[chain].blockchair)) {
     const link = node('a', t('external'), 'external-link');
     link.href = providerPath;
     link.target = '_blank';
@@ -289,6 +296,7 @@ function setLanguage(value) {
     const marker = `data-i18n-${attribute}`;
     for (const element of document.querySelectorAll(`[${marker}]`)) element.setAttribute(attribute, t(element.getAttribute(marker)));
   }
+  for (const group of $('chain').querySelectorAll('optgroup')) group.label = t(group.dataset.key);
   updateChainLabels();
   status(...currentStatus);
   note(...currentNote);
@@ -304,15 +312,33 @@ $('language').addEventListener('change', () => {
   storage.set('ttc-language', language);
 });
 setTheme(storage.get('ttc-theme') === 'dark' ? 'dark' : 'light');
+$('selected-chain-icon').addEventListener('error', (event) => { event.currentTarget.hidden = true; });
 $('theme').onclick = () => {
   const theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
   setTheme(theme);
   storage.set('ttc-theme', theme);
 };
-$('chain').replaceChildren(...Object.entries(chains).map(([id, settings]) => {
-  const option = node('option', settings.name);
-  option.value = id;
-  return option;
+$('chain').replaceChildren(...['evmNetworks', 'bitcoinNetworks'].map((key) => {
+  const group = node('optgroup');
+  group.dataset.key = key;
+  group.label = t(key);
+  for (const [id, settings] of Object.entries(chains)) {
+    if (Boolean(settings.evm) !== (key === 'evmNetworks')) continue;
+    const option = node('option', settings.name);
+    option.value = id;
+    if (CSS.supports('appearance', 'base-select')) {
+      const icon = node('img', null, 'chain-option-icon');
+      icon.alt = '';
+      icon.width = 16;
+      icon.height = 16;
+      icon.loading = 'lazy';
+      icon.src = chainIcon(id);
+      icon.addEventListener('error', () => { icon.hidden = true; });
+      option.prepend(icon);
+    }
+    group.append(option);
+  }
+  return group;
 }));
 $('chain').value = chain;
 $('chain').addEventListener('change', changeChain);

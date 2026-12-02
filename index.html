@@ -3,9 +3,30 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Cari blok, transaksi, dan alamat di sembilan jaringan mainnet dengan data dari Blockchair." data-i18n-content="description">
+  <meta name="description" content="TrackTheChain adalah blockchain explorer multichain untuk mencari blok, transaksi, dan alamat di Ethereum, Base, BNB Smart Chain, Polygon, dan Bitcoin." data-i18n-content="description">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://dansus021.github.io/trackthechain-explorer/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="TrackTheChain">
+  <meta property="og:title" content="TrackTheChain | Multichain Blockchain Explorer">
+  <meta property="og:description" content="Jelajahi blok, transaksi, dan alamat di Ethereum, Base, BNB Smart Chain, Polygon, Bitcoin, dan mainnet lainnya.">
+  <meta property="og:url" content="https://dansus021.github.io/trackthechain-explorer/">
+  <meta property="og:locale" content="id_ID">
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebApplication",
+      "name": "TrackTheChain Explorer",
+      "url": "https://dansus021.github.io/trackthechain-explorer/",
+      "description": "Blockchain explorer for EVM mainnets and Bitcoin-family networks.",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "Any",
+      "browserRequirements": "Requires JavaScript",
+      "inLanguage": ["id", "en"]
+    }
+  </script>
   <meta name="theme-color" content="#f6f4fa">
-  <title>TrackTheChain Explorer</title>
+  <title>TrackTheChain | Multichain Blockchain Explorer</title>
   <link rel="icon" href="./public/track.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -36,7 +57,7 @@
       </nav>
       <div class="masthead-controls">
         <label class="network-control">
-          <span class="network-glyph" aria-hidden="true"></span>
+          <span class="network-glyph" aria-hidden="true"><img id="selected-chain-icon" alt="" width="16" height="16"></span>
           <select id="chain" aria-label="Jaringan" data-i18n-aria-label="network"><option value="ethereum">Ethereum</option></select>
           <svg class="icon select-chevron" aria-hidden="true"><use href="#i-chevron"/></svg>
         </label>
@@ -74,8 +95,8 @@
 
     <dl class="metrics" aria-label="Statistik jaringan" data-i18n-aria-label="stats">
       <div class="metric"><dt><svg class="icon" aria-hidden="true"><use href="#i-block"/></svg><span data-i18n="height">Tinggi blok</span></dt><dd id="metric-height">—</dd></div>
-      <div class="metric"><dt><svg class="icon" aria-hidden="true"><use href="#i-tx"/></svg><span data-i18n="daily">Transaksi 24 jam</span></dt><dd id="metric-tx-count">—</dd></div>
-      <div class="metric" title="Rata-rata dalam 24 jam terakhir" data-i18n-title="averageDay"><dt><svg class="icon" aria-hidden="true"><use href="#i-wave"/></svg><span data-i18n="tps">Transaksi per detik</span></dt><dd id="metric-tps">—</dd></div>
+      <div class="metric"><dt><svg class="icon" aria-hidden="true"><use href="#i-tx"/></svg><span id="metric-tx-label">Transaksi blok terbaru</span></dt><dd id="metric-tx-count">—</dd></div>
+      <div class="metric" id="metric-tps-group" title="Estimasi dari blok terbaru"><dt><svg class="icon" aria-hidden="true"><use href="#i-wave"/></svg><span data-i18n="tps">Transaksi per detik</span></dt><dd id="metric-tps">—</dd></div>
       <div class="metric"><dt><svg class="icon" aria-hidden="true"><use href="#i-time"/></svg><span data-i18n="blockTime">Rata-rata waktu blok</span></dt><dd id="metric-interval">—</dd></div>
     </dl>
 
@@ -95,6 +116,11 @@
         </section>
       </div>
       <p id="feed-note" class="feed-note" hidden></p>
+    </section>
+    <section class="explorer-about" aria-labelledby="about-title">
+      <h2 id="about-title" data-i18n="aboutTitle">Tentang TrackTheChain</h2>
+      <p data-i18n="aboutBody">TrackTheChain adalah blockchain explorer multichain. Cari nomor blok, hash transaksi, atau alamat di Ethereum, Base, BNB Smart Chain, Arbitrum, Polygon, dan Bitcoin. Data live tersedia melalui Worker yang terhubung ke Alchemy dan Blockchair.</p>
+      <p><a class="external-link" href="https://github.com/dansus021/trackthechain-explorer#menjalankan-worker" data-i18n="aboutSetup">Cara menjalankan explorer dengan data live</a></p>
     </section>
   </main>
   <footer class="wrap footer">

@@ -104,10 +104,19 @@ async function overview(key, chain) {
   };
 }
 
-async function cachedOverview(key, chain) {
+async function cachedOverview(env, chain) {
   const item = overviewCache.get(chain);
   if (item && item.expires > Date.now()) return item.data;
-  const data = await overview(key, chain);
+  const settings = chains[chain];
+  let data;
+  if (settings.alchemy && env.ALCHEMY_API_KEY) {
+    try {
+      data = await alchemyOverview(env.ALCHEMY_API_KEY, chain);
+    } catch (error) {
+      if (!settings.blockchair || !env.BLOCKCHAIR_API_KEY) throw error;
+    }
+  }
+  if (!data) data = await overview(env.BLOCKCHAIR_API_KEY, chain);
   overviewCache.set(chain, { data, expires: Date.now() + CACHE_TTL_MS });
   return data;
 }
@@ -236,18 +245,30 @@ export default {
     const route = path.match(/^\/api\/([a-z-]+)\/(overview|block|transaction|address)(?:\/([^/]{1,600}))?$/);
     if (!route || !Object.hasOwn(chains, route[1])) return json({ error: 'Rute tidak ditemukan.' }, 404);
     if (request.method !== 'GET') return json({ error: 'Metode tidak didukung.' }, 405);
-    if (!env.BLOCKCHAIR_API_KEY) return json({ error: 'Blockchair belum terhubung.', code: 'notConfigured' }, 503);
-
     const [, chain, type, encoded] = route;
+    const settings = chains[chain];
+    const hasAlchemy = !!(settings.alchemy && env.ALCHEMY_API_KEY);
+    const hasBlockchair = !!((!settings.alchemy || settings.blockchair) && env.BLOCKCHAIR_API_KEY);
+    if (!hasAlchemy && !hasBlockchair) return json({
+      error: 'Penyedia data belum dikonfigurasi.', code: settings.alchemy ? 'alchemyNotConfigured' : 'notConfigured'
+    }, 503);
+
     try {
-      if (type === 'overview' && !encoded) return json(await cachedOverview(env.BLOCKCHAIR_API_KEY, chain));
+      if (type === 'overview' && !encoded) return json(await cachedOverview(env, chain));
       const query = lookupQuery(chain, decodeURIComponent(encoded ?? ''));
       if (!query || type !== query.type) return json({ error: 'Format pencarian tidak cocok dengan jaringan ini.', code: 'wrongFormat' }, 400);
+      if (hasAlchemy && (type !== 'address' || !hasBlockchair)) {
+        try {
+          return json(await alchemyRecord(env.ALCHEMY_API_KEY, chain, type, query.id));
+        } catch (error) {
+          if (!hasBlockchair) throw error;
+        }
+      }
       return json(await record(env.BLOCKCHAIR_API_KEY, chain, type, query.id));
     } catch (error) {
       if (error instanceof URIError) return json({ error: 'Format pencarian tidak valid.', code: 'wrongFormat' }, 400);
       if (error instanceof DataError) return json({ error: error.message, code: error.code }, error.status);
-      return json({ error: 'Data Blockchair belum tersedia. Coba lagi.', code: 'dataUnavailable' }, 502);
+      return json({ error: 'Data jaringan belum tersedia. Coba lagi.', code: 'dataUnavailable' }, 502);
     }
   }
 };
