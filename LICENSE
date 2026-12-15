@@ -1,15 +1,46 @@
-Copyright (c) 2026 the TrackTheChain authors. All rights reserved.
+TrackTheChain Personal Learning License
+Copyright (c) 2026 the TrackTheChain authors.
 
-This notice applies only to original TrackTheChain code. It grants no
-additional permission to use, copy, modify, or distribute that code and
-provides no general license for commercial use.
+Scope
 
-Permissions previously granted by the relevant rights holders remain
-in effect under their own terms. This notice does not limit rights under
-applicable law or the use of GitHub features permitted by GitHub's Terms
-of Service. For any other use, obtain permission from the relevant rights
-holders.
+This source-available license covers only the original TrackTheChain
+code in this repository. It grants no rights to the live service or
+to data. Third-party code, dependencies, assets, provider data and
+trademarks remain subject to their respective rights and terms. No
+ownership of those materials or marks is claimed here.
 
-Third-party code, dependencies, assets, provider data, and trademarks
-remain subject to their respective rights and terms. This notice claims
-no ownership of those materials or marks.
+Free personal learning
+
+The rights holders grant you, as an individual acting on your own
+behalf, permission at no charge to view, clone or download the code,
+run it locally and modify it privately, solely for your own personal,
+noncommercial learning and experimentation.
+
+Separate permission
+
+Any use outside that grant requires separate written permission from
+the relevant rights holders, subject to the rights preserved below.
+This includes use by or on behalf of an organization, even a nonprofit,
+and redistribution or public hosting of the original or modified code,
+even if no fee is charged.
+
+Business or commercial use requires a separate written license agreement.
+Examples include internal business use, selling copies or modified
+versions, and offering a paid service based on the code. An agreement
+may involve a fee. To ask about licensing, open a general inquiry at
+https://github.com/dansus021/trackthechain-explorer/issues/new
+and keep private business details out of the public issue. An inquiry
+does not grant permission or guarantee an agreement.
+
+Rights preserved
+
+Nothing here restricts rights under applicable law, permissions already
+granted by the relevant rights holders, or the use of GitHub features
+such as viewing and forking as permitted by GitHub's Terms of Service.
+All other rights are reserved.
+
+No warranty
+
+To the extent permitted by applicable law, the code is provided "as is",
+without warranties of any kind, express or implied, including warranties
+of merchantability, fitness for a particular purpose and noninfringement.
