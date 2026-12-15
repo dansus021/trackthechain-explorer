@@ -67,16 +67,38 @@ Layanan Node mendengarkan di loopback dan membutuhkan direktori penyimpanan peng
 
 [Cek issue yang sudah ada](https://github.com/dansus021/trackthechain-explorer/issues) atau [buka issue baru](https://github.com/dansus021/trackthechain-explorer/issues/new). Sertakan jaringan, jenis pencarian, langkah untuk mengulang masalah, hasil yang diharapkan, hasil aktual, serta browser yang digunakan. Gunakan contoh publik yang aman dibagikan. Hapus informasi pribadi dari tangkapan layar.
 
-## License
+## Kontribusi lewat pull request
 
-Copyright (c) 2026 the TrackTheChain authors. All rights reserved.
+Punya ide fitur, perbaikan bug, atau tes baru? Kamu boleh langsung mengajukan **pull request (PR)** sebagai individu untuk kontribusi nonkomersial.
 
-[Pemberitahuan hak cipta](LICENSE) berlaku untuk kode asli TrackTheChain. Tidak ada izin tambahan untuk menggunakan, menyalin, mengubah, atau mendistribusikan kode tersebut, termasuk izin umum untuk penggunaan komersial.
+1. Buat *fork* repo ini di GitHub, lalu buat branch untuk perubahanmu.
+2. Ubah dan uji kode secara lokal. Untuk perubahan pada layanan Node, jalankan `npm --prefix origin test` dari root repo.
+3. Push branch ke *fork* milikmu, lalu buka PR ke `main` di `dansus021/trackthechain-explorer`. Jelaskan apa yang berubah dan cara mengujinya.
 
-Izin yang sudah diberikan pemegang hak, hak berdasarkan hukum yang berlaku, dan penggunaan fitur yang diizinkan [Ketentuan Layanan GitHub](https://docs.github.com/en/site-policy/github-terms/github-terms-of-service) tetap berlaku. Dependensi, aset pihak ketiga, data provider, dan merek dagang tunduk pada ketentuan masing-masing.
+Kirim hanya kode yang berhak kamu bagikan. Jangan sertakan API key atau data pribadi. Kamu tetap memiliki hak atas kontribusimu. Dengan mengirim PR, kamu mengizinkan pengelola meninjau, menguji, mengubah, menggabungkan, dan menerbitkan kontribusimu di repo ini sesuai [lisensi](LICENSE), serta memakainya untuk menjalankan layanan TrackTheChain tanpa biaya.
+
+## Lisensi
+
+**Gratis untuk belajar secara pribadi.** [TrackTheChain Personal Learning License](LICENSE) adalah lisensi *source-available* untuk kode asli TrackTheChain. Sebagai individu yang bertindak atas nama sendiri, kamu boleh melihat, mengkloning atau mengunduh kode, menjalankannya secara lokal, dan memodifikasinya secara privat untuk belajar dan bereksperimen secara nonkomersial.
+
+| Contoh penggunaan | Izin yang diperlukan |
+| --- | --- |
+| Mencoba tampilan baru di komputer sendiri untuk belajar | Termasuk dalam izin gratis |
+| Mengunggah perubahan ke *fork* GitHub untuk mengajukan dan merevisi PR pribadi nonkomersial | Termasuk dalam izin kontribusi gratis |
+| Menggunakan kode untuk organisasi, termasuk organisasi nirlaba | Izin tertulis terpisah |
+| Mendistribusikan ulang kode di luar izin kontribusi atau menjalankan versi asli maupun modifikasi sebagai layanan publik, sekalipun gratis | Izin tertulis terpisah |
+| Memakai kode untuk bisnis internal, menjualnya, atau menyediakan layanan berbayar | Perjanjian lisensi tertulis terpisah yang dapat dikenai biaya |
+
+Untuk bertanya tentang lisensi, [buka issue umum](https://github.com/dansus021/trackthechain-explorer/issues/new) tanpa mencantumkan rincian bisnis privat. Mengajukan pertanyaan tidak memberikan izin atau menjamin persetujuan.
+
+Hak berdasarkan hukum, izin yang sudah diberikan, serta fitur melihat dan melakukan *fork* sesuai [Ketentuan Layanan GitHub](https://docs.github.com/en/site-policy/github-terms/github-terms-of-service) tetap berlaku. Lisensi ini tidak mencakup layanan live atau data. Dependensi, aset pihak ketiga, data provider, dan merek dagang mengikuti ketentuan masing-masing. Hak lainnya tetap pada pemegang hak. Kode disediakan tanpa jaminan sejauh diizinkan hukum.
 
 ## English
 
 [Open the live explorer](https://trackthechain.app/) and choose a network before entering a block number, transaction hash, or public address. Try Bitcoin block `980226`. The GitHub Pages preview is static. Live block and transaction searches were verified on Ethereum, Bitcoin, and Base. Other networks and address details depend on provider support and availability.
 
 With Node.js 22+ and npm, run `npm --prefix origin test` from the repository root to build the Node service and run offline tests without credentials. See the [origin guide](origin/README.md) for server configuration. When [reporting a bug](https://github.com/dansus021/trackthechain-explorer/issues/new), include the network and steps to reproduce it. Keep secrets and personal data out of public issues.
+
+**Contributions are welcome.** Individuals acting on their own behalf may share changes through a GitHub fork to submit and revise noncommercial pull requests to this repository. Target `main`, describe your changes and include test results. See [LICENSE](LICENSE) for contributor rights and permissions.
+
+**Personal learning is free.** Under the [source-available license](LICENSE), individuals acting on their own behalf may view, clone or download the original code, run it locally and modify it privately for personal, noncommercial learning and experimentation. Organizational use, redistribution outside the contribution permission and public hosting require separate written permission, subject to the rights preserved in the license. Business or commercial use requires a separate written license agreement, which may involve a fee.
